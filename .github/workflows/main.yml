@@ -1,0 +1,31 @@
+name: Build CoordBot
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build CoordBot
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload CoordBot JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: coordbot
+          path: build/libs/*.jar
